@@ -1,0 +1,24 @@
+# Android / Gradle
+*.iml
+.gradle/
+/local.properties
+/.idea/
+.DS_Store
+/build
+/app/build
+/captures
+.externalNativeBuild
+.cxx
+
+# Builds and signing (never commit these)
+*.apk
+*.aab
+*.jks
+*.keystore
+keystore.properties
+
+# Training outputs
+runs/
+*.pt
+.ipynb_checkpoints/
+.kotlin/
