@@ -1,0 +1,13 @@
+train: train/images
+val: valid/images
+test: test/images
+
+nc: 8
+names: ['Anthracnose', 'Blossom_end_rot', 'Cracking', 'Early_Blight', 'Fruitworm', 'Healthy', 'Late_Blight', 'Mold']
+
+roboflow:
+  workspace: tomato-fruit-diseases
+  project: tomato-fruit-diseases-detection-uwa4c
+  version: 3
+  license: CC BY 4.0
+  url: https://universe.roboflow.com/tomato-fruit-diseases/tomato-fruit-diseases-detection-uwa4c/dataset/3
