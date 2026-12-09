@@ -1,0 +1,11 @@
+Source dataset: TFDD - A High-Quality Image Dataset for Accurate Tomato Fruit
+Disease Detection and Classification
+Authors: Shraboni Biswas Naboni, Waliul Hasnat Wasif, Sadik Saleh,
+Md. Sabbir Hossain, Abdur Rahman, Kamruddin Nur, Tanzeem Rahat, Shahnaj Parvin
+Publisher: Mendeley Data
+DOI: 10.17632/ktfnhjspjn.3  (https://data.mendeley.com/datasets/ktfnhjspjn)
+License: CC BY 4.0 - https://creativecommons.org/licenses/by/4.0/
+
+Changes: none to the images or labels. This folder contains only a small
+random subset (30 train images, 30 valid images, and the test images) of the
+original dataset, copied unmodified, for demonstration and grading purposes.
