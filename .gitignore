@@ -22,3 +22,4 @@ runs/
 *.pt
 .ipynb_checkpoints/
 .kotlin/
+!training/fruit/model/best.pt
