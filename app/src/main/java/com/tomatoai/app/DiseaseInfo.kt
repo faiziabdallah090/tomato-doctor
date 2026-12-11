@@ -1,9 +1,10 @@
 package com.tomatoai.app
 
+/** Class id of the "Healthy" class in the model (see TomatoYoloDetector.CLASS_NAMES). */
+const val HEALTHY_CLASS_ID = 5
+
 data class DiseaseInfo(
-    val classId: Int,
-    val nameAr: String,
-    val nameEn: String,
+    val nameEn: String,          // must match TomatoYoloDetector.CLASS_NAMES
     val summary: String,
     val symptoms: List<String>,
     val causes: String,
@@ -12,152 +13,153 @@ data class DiseaseInfo(
 
 val diseaseInfoList: List<DiseaseInfo> = listOf(
     DiseaseInfo(
-        classId = 0,
-        nameAr = "الأنثراكنوز",
         nameEn = "Anthracnose",
-        summary = "مرض فطري يصيب الثمار الناضجة غالباً ويسبب بقعاً غائرة.",
+        summary = "A fungal disease that mostly affects ripe fruit and causes sunken spots.",
         symptoms = listOf(
-            "بقع دائرية غائرة داكنة على الثمرة",
-            "حلقات متداخلة داخل البقعة مع تقدم المرض",
-            "كتل ورديّة أو برتقالية من الأبواغ في الجو الرطب"
+            "Dark, sunken, circular spots on the fruit",
+            "Concentric rings inside the spot as the disease progresses",
+            "Pink or orange spore masses in humid weather"
         ),
-        causes = "فطريات من جنس Colletotrichum، تنتقل برذاذ المطر والري العلوي وبقايا النباتات المصابة.",
+        causes = "Fungi of the genus Colletotrichum, spread by rain splash, overhead irrigation and infected plant debris.",
         treatment = listOf(
-            "اقطف الثمار المصابة وأبعدها عن الحقل",
-            "تجنب الري العلوي وحافظ على تهوية جيدة",
-            "اعتمد دورة زراعية لعدة مواسم",
-            "اقطف الثمار في وقتها ولا تتركها لتفرط في النضج",
-            "استشر مهندساً زراعياً بشأن المبيد الفطري المسموح محلياً"
+            "Pick infected fruits and remove them from the field",
+            "Avoid overhead irrigation and keep good air circulation",
+            "Rotate crops over several seasons",
+            "Harvest fruits on time and do not let them over-ripen",
+            "Ask an agricultural engineer which fungicide is permitted locally"
         )
     ),
     DiseaseInfo(
-        classId = 1,
-        nameAr = "عفن الطرف الزهري",
         nameEn = "Blossom End Rot",
-        summary = "اضطراب فسيولوجي غير معدٍ، سببه نقص الكالسيوم في أنسجة الثمرة.",
+        summary = "A non-infectious physiological disorder caused by calcium deficiency in the fruit tissue.",
         symptoms = listOf(
-            "بقعة بنية داكنة جلدية غائرة عند الطرف المقابل للعنق",
-            "تتسع البقعة مع نمو الثمرة",
-            "قد تظهر عليها أعفان ثانوية لاحقاً"
+            "A dark brown, leathery, sunken patch at the end opposite the stem",
+            "The patch grows as the fruit grows",
+            "Secondary rots may appear later"
         ),
-        causes = "غالباً عدم انتظام الري أو الجفاف المتقطع، فلا يصل الكالسيوم إلى الثمرة حتى لو كان متوفراً في التربة. الإفراط في التسميد الآزوتي يزيد المشكلة.",
+        causes = "Usually irregular watering or intermittent drought, so calcium does not reach the fruit even when the soil contains it. Excess nitrogen fertilizer makes the problem worse.",
         treatment = listOf(
-            "حافظ على ري منتظم ولا تترك التربة تجف ثم تغرقها",
-            "استخدم التغطية (المالش) للحفاظ على رطوبة التربة",
-            "تجنب الإفراط في الأسمدة الآزوتية",
-            "افحص حموضة التربة وأضف الكالسيوم عند ثبوت نقصه",
-            "أزل الثمار المصابة ليتجه الغذاء إلى السليمة"
+            "Water regularly; do not let the soil dry out and then flood it",
+            "Use mulch to keep soil moisture steady",
+            "Avoid excess nitrogen fertilizers",
+            "Check soil pH and add calcium only when a deficiency is confirmed",
+            "Remove affected fruits so the plant feeds the healthy ones"
         )
     ),
     DiseaseInfo(
-        classId = 2,
-        nameAr = "تشقق الثمار",
         nameEn = "Cracking",
-        summary = "تشققات في قشرة الثمرة تفتح الباب أمام الأعفان الثانوية.",
+        summary = "Splits in the fruit skin that open the door to secondary rots.",
         symptoms = listOf(
-            "شقوق شعاعية أو دائرية حول العنق",
-            "قد تكون الشقوق سطحية أو عميقة",
-            "تعفن الثمرة لاحقاً إذا دخلتها الفطريات"
+            "Radial or concentric cracks around the stem",
+            "Cracks may be shallow or deep",
+            "The fruit may rot later if fungi get in"
         ),
-        causes = "امتصاص الثمرة كمية كبيرة من الماء فجأة بعد فترة جفاف، أو تقلبات حادة في الحرارة والرطوبة.",
+        causes = "The fruit takes up a lot of water suddenly after a dry period, or temperature and humidity change sharply.",
         treatment = listOf(
-            "انتظم في الري وتجنب الفروق الكبيرة في الرطوبة",
-            "غطِّ التربة للحفاظ على رطوبتها",
-            "اختر أصنافاً مقاومة للتشقق",
-            "اقطف الثمار في وقتها",
-            "استهلك الثمار المتشققة سريعاً أو أزلها إن بدأت تتعفن"
+            "Water regularly and avoid large swings in moisture",
+            "Mulch the soil to keep it evenly moist",
+            "Choose crack-resistant varieties",
+            "Harvest fruits on time",
+            "Use cracked fruits quickly, or remove them if they start to rot"
         )
     ),
     DiseaseInfo(
-        classId = 3,
-        nameAr = "اللفحة المبكرة",
         nameEn = "Early Blight",
-        summary = "مرض فطري شائع يبدأ بالأوراق السفلية وقد يصيب الثمار والسيقان.",
+        summary = "A common fungal disease that starts on the lower leaves and can also affect fruits and stems.",
         symptoms = listOf(
-            "بقع بنية داكنة بحلقات متداخلة تشبه الهدف على الأوراق",
-            "اصفرار الأوراق حول البقع وسقوطها",
-            "بقع غائرة داكنة قرب عنق الثمرة"
+            "Dark brown spots with concentric rings (target-like) on the leaves",
+            "Yellowing around the spots, then leaf drop",
+            "Dark sunken spots near the stem end of the fruit"
         ),
-        causes = "فطر Alternaria solani، يزداد مع الرطوبة والدفء ويبقى في بقايا النباتات والتربة.",
+        causes = "The fungus Alternaria solani, which survives in plant debris and soil and thrives in warm, humid weather.",
         treatment = listOf(
-            "أزل الأوراق السفلى المصابة وتخلص منها",
-            "اعتمد دورة زراعية وتجنب زراعة الطماطم في نفس المكان كل موسم",
-            "اروِ عند قاعدة النبات (بالتنقيط) وتجنب بلل الأوراق",
-            "ضع مسافات كافية بين النباتات وادعمها لتحسين التهوية",
-            "استشر مهندساً زراعياً بشأن المبيد الفطري المناسب"
+            "Remove infected lower leaves and dispose of them",
+            "Rotate crops; do not plant tomatoes in the same place every season",
+            "Water at the base (drip irrigation) and keep the leaves dry",
+            "Space and stake the plants for better air flow",
+            "Ask an agricultural engineer about a suitable fungicide"
         )
     ),
     DiseaseInfo(
-        classId = 4,
-        nameAr = "ضرر دودة الثمار",
         nameEn = "Fruitworm",
-        summary = "يرقات حشرة تثقب الثمار وتتغذى من داخلها.",
+        summary = "Insect larvae that bore into the fruit and feed from the inside.",
         symptoms = listOf(
-            "ثقوب في الثمرة محاطة بفضلات اليرقة",
-            "عفن داخلي وتلين الثمرة",
-            "سقوط الثمار المصابة قبل النضج أحياناً"
+            "Holes in the fruit surrounded by larval droppings",
+            "Internal rot and softening of the fruit",
+            "Damaged fruits may fall before ripening"
         ),
-        causes = "يرقات فراشات مثل Helicoverpa تضع بيضها على الأزهار والثمار الصغيرة.",
+        causes = "Moth larvae such as Helicoverpa; the females lay eggs on flowers and young fruits.",
         treatment = listOf(
-            "افحص النباتات بانتظام خاصة الأزهار والثمار الصغيرة",
-            "اجمع الثمار المثقوبة وتخلص منها بعيداً",
-            "استخدم المصائد الفرمونية لمراقبة الحشرة",
-            "ينفع المكافحة الحيوية (مثل بكتيريا Bt) والأعداء الطبيعيون",
-            "اتبع إرشادات مهندس زراعي عند استعمال أي مبيد"
+            "Inspect the plants regularly, especially flowers and young fruits",
+            "Collect damaged fruits and dispose of them away from the field",
+            "Use pheromone traps to monitor the pest",
+            "Biological control (for example Bt bacteria) and natural enemies can help",
+            "Follow an agricultural engineer's advice before using any pesticide"
         )
     ),
     DiseaseInfo(
-        classId = 5,
-        nameAr = "ثمرة سليمة",
         nameEn = "Healthy",
-        summary = "لم يلاحظ النموذج علامات الأمراض التي تدرّب عليها.",
+        summary = "The model found no signs of the diseases it was trained on.",
         symptoms = listOf(
-            "لون وشكل طبيعيان بلا بقع أو تشققات أو ثقوب"
+            "Normal colour and shape, with no spots, cracks or holes"
         ),
-        causes = "لا ينفي هذا وجود أمراض أخرى أو مشاكل غير ظاهرة، فالنموذج يغطي ثماني حالات فقط.",
+        causes = "This does not rule out other diseases or hidden problems; the model covers only eight conditions.",
         treatment = listOf(
-            "واصل الري المنتظم والتهوية الجيدة",
-            "افحص النباتات دورياً لاكتشاف أي تغيير مبكراً",
-            "حافظ على نظافة الحقل وأزل بقايا النباتات"
+            "Keep watering regularly and the air circulation good",
+            "Inspect the plants regularly to spot changes early",
+            "Keep the field clean and remove plant debris"
         )
     ),
     DiseaseInfo(
-        classId = 6,
-        nameAr = "اللفحة المتأخرة",
         nameEn = "Late Blight",
-        summary = "مرض خطير وسريع الانتشار، خصوصاً في الطقس البارد الرطب.",
+        summary = "A serious, fast-spreading disease, especially in cool, wet weather.",
         symptoms = listOf(
-            "بقع كبيرة زيتية رمادية مخضرة إلى بنية على الأوراق والسيقان",
-            "زغب أبيض أسفل الأوراق عند الرطوبة العالية",
-            "بقع بنية صلبة ذات مظهر دهني على الثمار"
+            "Large greasy grey-green to brown blotches on leaves and stems",
+            "White fuzzy growth under the leaves in high humidity",
+            "Firm brown, greasy-looking patches on the fruit"
         ),
-        causes = "الكائن Phytophthora infestans، ينتشر بالرياح والمطر ويتفاقم في الجو الرطب البارد.",
+        causes = "The organism Phytophthora infestans, spread by wind and rain and favoured by cool, humid weather.",
         treatment = listOf(
-            "تصرف بسرعة: أزل النباتات أو الأجزاء المصابة وتخلص منها ولا تضعها في السماد العضوي",
-            "تجنب الري العلوي وحسّن التهوية",
-            "لا تخزن الثمار المصابة مع السليمة",
-            "اطلب مشورة مهندس زراعي فوراً بشأن برنامج المكافحة الوقائية المناسب لمنطقتك"
+            "Act quickly: remove infected plants or parts and dispose of them (do not compost them)",
+            "Avoid overhead irrigation and improve ventilation",
+            "Do not store infected fruits together with healthy ones",
+            "Ask an agricultural engineer immediately about a preventive control programme suited to your region"
         )
     ),
     DiseaseInfo(
-        classId = 7,
-        nameAr = "العفن",
         nameEn = "Mold",
-        summary = "نمو فطري على الثمرة يسبب تلينها وتلفها.",
+        summary = "Fungal growth on the fruit that makes it soft and spoiled.",
         symptoms = listOf(
-            "طبقة زغبية رمادية أو بيضاء أو خضراء على سطح الثمرة",
-            "ليونة وتحلل في الأنسجة",
-            "رائحة غير طبيعية في الحالات المتقدمة"
+            "Fuzzy grey, white or green growth on the fruit surface",
+            "Softness and decay of the tissue",
+            "An unusual smell in advanced cases"
         ),
-        causes = "رطوبة عالية وضعف التهوية وجروح في الثمرة تسمح للفطريات بالنمو.",
+        causes = "High humidity, poor air circulation and wounds on the fruit that let fungi grow.",
         treatment = listOf(
-            "أزل الثمار المتعفنة فوراً حتى لا ينتقل العفن إلى غيرها",
-            "حسّن التهوية وقلل الرطوبة حول النباتات",
-            "تجنب جرح الثمار أثناء القطف والنقل",
-            "لا تخزن الثمار وهي مبللة"
+            "Remove moldy fruits immediately so the mold does not spread",
+            "Improve ventilation and reduce humidity around the plants",
+            "Avoid wounding the fruits when picking and transporting them",
+            "Do not store fruits while they are wet"
         )
     )
 )
 
-fun diseaseInfo(classId: Int): DiseaseInfo? =
-    diseaseInfoList.firstOrNull { it.classId == classId }
+fun diseaseInfo(classId: Int): DiseaseInfo? {
+    val name = TomatoYoloDetector.CLASS_NAMES.getOrNull(classId) ?: return null
+    return diseaseInfoList.firstOrNull { it.nameEn == name }
+}
+
+fun diseaseName(classId: Int): String =
+    diseaseInfo(classId)?.nameEn ?: "Unknown condition"
+
+fun diseaseAdvice(classId: Int): String = when (classId) {
+    0 -> "Isolate the infected fruits."
+    1 -> "Keep watering regular and check calcium levels."
+    2 -> "Avoid sudden changes in watering."
+    3 -> "Inspect the plant and remove infected parts."
+    4 -> "Check the fruit for signs of insects."
+    5 -> "The model found no signs of the disease classes it was trained on."
+    6 -> "Inspect the whole plant and ask for agronomic confirmation."
+    7 -> "Isolate the moldy fruits."
+    else -> "Please scan again."
+}

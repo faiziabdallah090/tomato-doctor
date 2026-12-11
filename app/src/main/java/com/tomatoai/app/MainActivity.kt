@@ -125,176 +125,172 @@ fun TomatoDoctorApp() {
         }
 
         else -> {
-            CompositionLocalProvider(
-                LocalLayoutDirection provides LayoutDirection.Rtl
+          CompositionLocalProvider(
+            LocalLayoutDirection provides LayoutDirection.Ltr
+          ) {
+            Surface(
+                modifier = Modifier.fillMaxSize(),
+                color = background
             ) {
-                Surface(
-                    modifier = Modifier.fillMaxSize(),
-                    color = background
+                Column(
+                    modifier = Modifier
+                        .fillMaxSize()
+                        .verticalScroll(rememberScrollState())
+                        .padding(20.dp),
+                    horizontalAlignment = Alignment.CenterHorizontally
                 ) {
-                    Column(
-                        modifier = Modifier
-                            .fillMaxSize()
-                            .verticalScroll(rememberScrollState())
-                            .padding(20.dp),
-                        horizontalAlignment = Alignment.CenterHorizontally
+
+                    Text(
+                        "🍅 TOMATO DOCTOR",
+                        fontSize = 27.sp,
+                        fontWeight = FontWeight.Bold,
+                        color = green
+                    )
+
+                    Text(
+                        "Tomato Diseases Detection System",
+                        fontSize = 14.sp,
+                        color = Color.DarkGray
+                    )
+
+                    Spacer(Modifier.height(25.dp))
+
+                    Card(
+                        modifier = Modifier.fillMaxWidth(),
+                        shape = RoundedCornerShape(20.dp),
+                        colors = CardDefaults.cardColors(
+                            containerColor = Color.White
+                        ),
+                        elevation = CardDefaults.cardElevation(5.dp)
                     ) {
+                        Column(
+                            Modifier.padding(20.dp),
+                            horizontalAlignment = Alignment.CenterHorizontally
+                        ) {
 
-                        Text(
-                            "🍅 TOMATO DOCTOR",
-                            fontSize = 27.sp,
-                            fontWeight = FontWeight.Bold,
-                            color = green
-                        )
+                            Text(
+                                "Disease Detection",
+                                fontSize = 22.sp,
+                                fontWeight = FontWeight.Bold,
+                                color = green
+                            )
 
-                        Text(
-                            "نظام الكشف عن أمراض الطماطم",
-                            fontSize = 14.sp,
-                            color = Color.DarkGray
-                        )
+                            Spacer(Modifier.height(15.dp))
 
-                        Spacer(Modifier.height(25.dp))
+                            Text("📷", fontSize = 65.sp)
 
+                            Text(
+                                "Analyze your tomato fruits",
+                                fontSize = 16.sp
+                            )
+
+                            Spacer(Modifier.height(20.dp))
+
+                            Button(
+                                onClick = {
+                                    val granted =
+                                        ContextCompat.checkSelfPermission(
+                                            context,
+                                            Manifest.permission.CAMERA
+                                        ) == PackageManager.PERMISSION_GRANTED
+
+                                    if (granted) {
+                                        showCamera = true
+                                    } else {
+                                        permissionLauncher.launch(
+                                            Manifest.permission.CAMERA
+                                        )
+                                    }
+                                },
+                                modifier = Modifier.fillMaxWidth(),
+                                colors = ButtonDefaults.buttonColors(
+                                    containerColor = green
+                                )
+                            ) {
+                                Text("START CAMERA")
+                            }
+
+                            Spacer(Modifier.height(10.dp))
+
+                            OutlinedButton(
+                                onClick = {
+                                    imagePickerLauncher.launch(
+                                        PickVisualMediaRequest(
+                                            ActivityResultContracts.PickVisualMedia.ImageOnly
+                                        )
+                                    )
+                                },
+                                modifier = Modifier.fillMaxWidth()
+                            ) {
+                                Text("SELECT IMAGE")
+                            }
+
+                            Spacer(Modifier.height(10.dp))
+
+                            Button(
+                                onClick = {
+                                    showHistory = true
+                                },
+                                modifier = Modifier.fillMaxWidth(),
+                                colors = ButtonDefaults.buttonColors(
+                                    containerColor = green
+                                )
+                            ) {
+                                Text("📋 SAVED SCANS")
+                            }
+                        }
+                    }
+
+                    Spacer(Modifier.height(25.dp))
+
+                    Text(
+                        "Supported Diseases (tap for details)",
+                        fontSize = 21.sp,
+                        fontWeight = FontWeight.Bold,
+                        color = green
+                    )
+
+                    Spacer(Modifier.height(12.dp))
+
+                    diseaseInfoList.forEachIndexed { index, info ->
                         Card(
-                            modifier = Modifier.fillMaxWidth(),
-                            shape = RoundedCornerShape(20.dp),
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .padding(vertical = 4.dp)
+                                .clickable {
+                                    selectedDiseaseId =
+                                        TomatoYoloDetector.CLASS_NAMES.indexOf(info.nameEn)
+                                },
                             colors = CardDefaults.cardColors(
                                 containerColor = Color.White
-                            ),
-                            elevation = CardDefaults.cardElevation(5.dp)
+                            )
                         ) {
-                            Column(
-                                Modifier.padding(20.dp),
-                                horizontalAlignment = Alignment.CenterHorizontally
-                            ) {
-
-                                Text(
-                                    "كشف الأمراض",
-                                    fontSize = 22.sp,
-                                    fontWeight = FontWeight.Bold,
-                                    color = green
-                                )
-
-                                Spacer(Modifier.height(15.dp))
-
-                                Text("📷", fontSize = 65.sp)
-
-                                Text(
-                                    "حلّل ثمار الطماطم",
-                                    fontSize = 16.sp
-                                )
-
-                                Spacer(Modifier.height(20.dp))
-
-                                Button(
-                                    onClick = {
-                                        val granted =
-                                            ContextCompat.checkSelfPermission(
-                                                context,
-                                                Manifest.permission.CAMERA
-                                            ) == PackageManager.PERMISSION_GRANTED
-
-                                        if (granted) {
-                                            showCamera = true
-                                        } else {
-                                            permissionLauncher.launch(
-                                                Manifest.permission.CAMERA
-                                            )
-                                        }
-                                    },
-                                    modifier = Modifier.fillMaxWidth(),
-                                    colors = ButtonDefaults.buttonColors(
-                                        containerColor = green
-                                    )
-                                ) {
-                                    Text("تشغيل الكاميرا")
-                                }
-
-                                Spacer(Modifier.height(10.dp))
-
-                                OutlinedButton(
-                                    onClick = {
-                                        imagePickerLauncher.launch(
-                                            PickVisualMediaRequest(
-                                                ActivityResultContracts.PickVisualMedia.ImageOnly
-                                            )
-                                        )
-                                    },
-                                    modifier = Modifier.fillMaxWidth()
-                                ) {
-                                    Text("اختيار صورة من المعرض")
-                                }
-
-                                Spacer(Modifier.height(10.dp))
-
-                                Button(
-                                    onClick = {
-                                        showHistory = true
-                                    },
-                                    modifier = Modifier.fillMaxWidth(),
-                                    colors = ButtonDefaults.buttonColors(
-                                        containerColor = green
-                                    )
-                                ) {
-                                    Text("📋 الفحوصات المحفوظة")
-                                }
-                            }
-                        }
-
-                        Spacer(Modifier.height(25.dp))
-
-                        Text(
-                            "الأمراض المدعومة (اضغط للتفاصيل)",
-                            fontSize = 21.sp,
-                            fontWeight = FontWeight.Bold,
-                            color = green
-                        )
-
-                        Spacer(Modifier.height(12.dp))
-
-                        diseaseInfoList.forEachIndexed { index, info ->
-                            Card(
+                            Row(
                                 modifier = Modifier
                                     .fillMaxWidth()
-                                    .padding(vertical = 4.dp)
-                                    .clickable {
-                                        selectedDiseaseId = info.classId
-                                    },
-                                colors = CardDefaults.cardColors(
-                                    containerColor = Color.White
-                                )
+                                    .padding(15.dp),
+                                horizontalArrangement =
+                                    Arrangement.SpaceBetween
                             ) {
-                                Row(
-                                    modifier = Modifier
-                                        .fillMaxWidth()
-                                        .padding(15.dp),
-                                    horizontalArrangement =
-                                        Arrangement.SpaceBetween
-                                ) {
-                                    Text(
-                                        "${index + 1}. ${info.nameAr}",
-                                        fontSize = 16.sp,
-                                        fontWeight = FontWeight.Medium
-                                    )
-                                    Text(
-                                        info.nameEn,
-                                        fontSize = 13.sp,
-                                        color = Color.Gray
-                                    )
-                                }
+                                Text(
+                                    "${index + 1}. ${info.nameEn}",
+                                    fontSize = 16.sp,
+                                    fontWeight = FontWeight.Medium
+                                )
                             }
                         }
-
-                        Spacer(Modifier.height(20.dp))
-
-                        Text(
-                            "مدعوم بنموذج YOLO للكشف عن أمراض الطماطم",
-                            fontSize = 12.sp,
-                            color = Color.Gray
-                        )
                     }
+
+                    Spacer(Modifier.height(20.dp))
+
+                    Text(
+                        "Powered by YOLO Tomato Disease Detection",
+                        fontSize = 12.sp,
+                        color = Color.Gray
+                    )
                 }
             }
+          }
         }
     }
 
@@ -313,9 +309,11 @@ fun TomatoDoctorApp() {
     }
 }
 
-
 @Composable
-fun CameraScreen(onBack: () -> Unit, onDiseaseClick: (Int) -> Unit) { val green =
+fun CameraScreen(
+    onBack: () -> Unit,
+    onDiseaseClick: (Int) -> Unit
+) { val green =
     Color(0xFF174D35)
     val context = LocalContext.current
 
@@ -327,8 +325,8 @@ fun CameraScreen(onBack: () -> Unit, onDiseaseClick: (Int) -> Unit) { val green 
         mutableStateOf<List<TomatoDetection>>(emptyList())
     }
 
-    val healthyCount = detections.count { it.classId == 5 }
-    val sickCount = detections.count { it.classId != 5 }
+    val healthyCount = detections.count { it.classId == HEALTHY_CLASS_ID }
+    val sickCount = detections.count { it.classId != HEALTHY_CLASS_ID }
     val totalCount = detections.size
 
     var saved by remember { mutableStateOf(false) }
@@ -343,7 +341,7 @@ fun CameraScreen(onBack: () -> Unit, onDiseaseClick: (Int) -> Unit) { val green 
             .background(Color.Black)
     ) {
         Text(
-            "🍅 طبيب الطماطم - الفحص المباشر",
+            "🍅 Tomato Doctor - Live Scan",
             color = Color.White,
             fontSize = 18.sp,
             fontWeight = FontWeight.Bold,
@@ -361,7 +359,7 @@ fun CameraScreen(onBack: () -> Unit, onDiseaseClick: (Int) -> Unit) { val green 
         )
 
         Text(
-            "📊 إحصائيات الفحص المباشر",
+            "📊 Live Scan Statistics",
             color = Color.White,
             fontSize = 18.sp,
             fontWeight = FontWeight.Bold,
@@ -375,21 +373,21 @@ fun CameraScreen(onBack: () -> Unit, onDiseaseClick: (Int) -> Unit) { val green 
             horizontalArrangement = Arrangement.SpaceEvenly
         ) {
             Text(
-                "🟢 سليمة\n$healthyCount",
+                "🟢 Healthy\n$healthyCount",
                 color = Color(0xFF00C853),
                 fontSize = 17.sp,
                 fontWeight = FontWeight.Bold
             )
 
             Text(
-                "🔴 مصابة\n$sickCount",
+                "🔴 Diseased\n$sickCount",
                 color = Color(0xFFFF5252),
                 fontSize = 17.sp,
                 fontWeight = FontWeight.Bold
             )
 
             Text(
-                "🍅 المجموع\n$totalCount",
+                "🍅 Total\n$totalCount",
                 color = Color.White,
                 fontSize = 17.sp,
                 fontWeight = FontWeight.Bold
@@ -397,33 +395,12 @@ fun CameraScreen(onBack: () -> Unit, onDiseaseClick: (Int) -> Unit) { val green 
         }
 
         detections.take(2).forEach { detection ->
-            val name = when (detection.classId) {
-                0 -> "الأنثراكنوز"
-                1 -> "عفن الطرف الزهري"
-                2 -> "تشقق الثمار"
-                3 -> "اللفحة المبكرة"
-                4 -> "ضرر دودة الثمار"
-                5 -> "ثمرة سليمة"
-                6 -> "اللفحة المتأخرة"
-                7 -> "العفن"
-                else -> "حالة غير معروفة"
-            }
-
-            val advice = when (detection.classId) {
-                0 -> "اعزل الثمار المصابة."
-                1 -> "حافظ على انتظام الري وافحص الكالسيوم."
-                2 -> "تجنب التغير المفاجئ في الري."
-                3 -> "افحص النبات وأزل الأجزاء المصابة."
-                4 -> "افحص الثمرة بحثاً عن آثار الحشرات."
-                5 -> "لم يرصد النموذج علامات الفئات المرضية المدرب عليها."
-                6 -> "افحص النبات كاملاً واطلب تأكيداً زراعياً."
-                7 -> "اعزل الثمار المتعفنة."
-                else -> "أعد الفحص."
-            }
+            val name = diseaseName(detection.classId)
+            val advice = diseaseAdvice(detection.classId)
 
             Text(
-                "الحالة: $name  ⓘ التفاصيل",
-                color = if (detection.classId == 5)
+                "Condition: $name  ⓘ Details",
+                color = if (detection.classId == HEALTHY_CLASS_ID)
                     Color(0xFF00C853)
                 else
                     Color(0xFFFF5252),
@@ -435,13 +412,13 @@ fun CameraScreen(onBack: () -> Unit, onDiseaseClick: (Int) -> Unit) { val green 
             )
 
             Text(
-                "نسبة الثقة: ${(detection.confidence * 100).toInt()}%",
+                "Confidence: ${(detection.confidence * 100).toInt()}%",
                 color = Color.White,
                 modifier = Modifier.padding(horizontal = 12.dp)
             )
 
             Text(
-                "الإرشادات: $advice",
+                "Advice: $advice",
                 color = Color.White,
                 modifier = Modifier.padding(horizontal = 12.dp)
             )
@@ -475,7 +452,7 @@ fun CameraScreen(onBack: () -> Unit, onDiseaseClick: (Int) -> Unit) { val green 
 
                 Toast.makeText(
                     context,
-                    "تم حفظ الفحص بنجاح 🍅",
+                    "Scan saved successfully 🍅",
                     Toast.LENGTH_SHORT
                 ).show()
             },
@@ -487,7 +464,7 @@ fun CameraScreen(onBack: () -> Unit, onDiseaseClick: (Int) -> Unit) { val green 
                 containerColor = green
             )
         ) {
-            Text(if (saved) "✅ تم الحفظ" else "💾 حفظ الفحص")
+            Text(if (saved) "✅ Saved" else "💾 Save scan")
         }
 
         Button(
@@ -499,7 +476,7 @@ fun CameraScreen(onBack: () -> Unit, onDiseaseClick: (Int) -> Unit) { val green 
                 containerColor = green
             )
         ) {
-            Text("رجوع")
+            Text("Back")
         }
     }
 
@@ -648,7 +625,7 @@ fun CameraPreviewWithDetection(
                     val bottom = offsetY + detection.box.bottom * scale
 
                     drawRect(
-                        color = if (detection.classId == 5) {
+                        color = if (detection.classId == HEALTHY_CLASS_ID) {
                             Color(0xFF00C853)
                         } else {
                             Color(0xFFFF1744)

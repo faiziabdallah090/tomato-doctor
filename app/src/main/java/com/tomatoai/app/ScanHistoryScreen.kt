@@ -39,7 +39,7 @@ fun ScanHistoryScreen(
     val green = Color(0xFF174D35)
 
     CompositionLocalProvider(
-        LocalLayoutDirection provides LayoutDirection.Rtl
+        LocalLayoutDirection provides LayoutDirection.Ltr
     ) {
 
         Column(
@@ -49,7 +49,7 @@ fun ScanHistoryScreen(
         ) {
 
             Text(
-                text = "📋 سجل الفحوصات المحفوظة",
+                text = "📋 Saved scans history",
                 color = Color.White,
                 fontSize = 21.sp,
                 fontWeight = FontWeight.Bold,
@@ -67,7 +67,7 @@ fun ScanHistoryScreen(
                 verticalAlignment = Alignment.CenterVertically
             ) {
                 Text(
-                    text = "عدد الفحوصات: ${scans.size}",
+                    text = "Number of scans: ${scans.size}",
                     color = Color.White,
                     fontSize = 17.sp
                 )
@@ -79,7 +79,7 @@ fun ScanHistoryScreen(
                         containerColor = Color(0xFF7A1F1F)
                     )
                 ) {
-                    Text("🗑 مسح الكل")
+                    Text("🗑 Clear all")
                 }
             }
 
@@ -92,7 +92,7 @@ fun ScanHistoryScreen(
                     contentAlignment = Alignment.Center
                 ) {
                     Text(
-                        text = "لا توجد فحوصات محفوظة حالياً 🍅",
+                        text = "No saved scans yet 🍅",
                         color = Color.White,
                         fontSize = 18.sp
                     )
@@ -125,27 +125,27 @@ fun ScanHistoryScreen(
                     .padding(12.dp),
                 colors = ButtonDefaults.buttonColors(containerColor = green)
             ) {
-                Text(text = "رجوع", fontSize = 17.sp)
+                Text(text = "Back", fontSize = 17.sp)
             }
         }
 
         scanToDelete?.let { scan ->
             AlertDialog(
                 onDismissRequest = { scanToDelete = null },
-                title = { Text("حذف الفحص") },
+                title = { Text("Delete scan") },
                 text = {
-                    Text("هل تريد حذف فحص ${scan.date} ${scan.time}؟")
+                    Text("Delete the scan from ${scan.date} ${scan.time}?")
                 },
                 confirmButton = {
                     TextButton(onClick = {
                         storage.deleteScan(scan.id)
                         scans = storage.getScans()
                         scanToDelete = null
-                    }) { Text("حذف") }
+                    }) { Text("Delete") }
                 },
                 dismissButton = {
                     TextButton(onClick = { scanToDelete = null }) {
-                        Text("إلغاء")
+                        Text("Cancel")
                     }
                 }
             )
@@ -154,18 +154,18 @@ fun ScanHistoryScreen(
         if (showClearDialog) {
             AlertDialog(
                 onDismissRequest = { showClearDialog = false },
-                title = { Text("مسح السجل") },
-                text = { Text("سيتم حذف كل الفحوصات المحفوظة نهائياً.") },
+                title = { Text("Clear history") },
+                text = { Text("All saved scans will be permanently deleted.") },
                 confirmButton = {
                     TextButton(onClick = {
                         storage.clearHistory()
                         scans = storage.getScans()
                         showClearDialog = false
-                    }) { Text("مسح الكل") }
+                    }) { Text("Clear all") }
                 },
                 dismissButton = {
                     TextButton(onClick = { showClearDialog = false }) {
-                        Text("إلغاء")
+                        Text("Cancel")
                     }
                 }
             )
@@ -219,19 +219,19 @@ private fun ScanCard(
 
                 Column {
                     Text(
-                        text = if (isImage) "🖼️ فحص صورة" else "📷 فحص بالكاميرا",
+                        text = if (isImage) "🖼️ Image scan" else "📷 Camera scan",
                         color = Color(0xFF00C853),
                         fontSize = 18.sp,
                         fontWeight = FontWeight.Bold
                     )
                     Spacer(modifier = Modifier.height(6.dp))
                     Text(
-                        text = "📅 التاريخ: ${scan.date}",
+                        text = "📅 Date: ${scan.date}",
                         color = Color.White,
                         fontSize = 15.sp
                     )
                     Text(
-                        text = "🕒 الوقت: ${scan.time}",
+                        text = "🕒 Time: ${scan.time}",
                         color = Color.White,
                         fontSize = 15.sp
                     )
@@ -245,7 +245,7 @@ private fun ScanCard(
                     .sortedByDescending { it.value }
                     .forEach { (classId, count) ->
                         Text(
-                            text = "• ${diseaseNameAr(classId)} ($count)  ⓘ",
+                            text = "• ${diseaseName(classId)} ($count)  ⓘ",
                             color = Color(0xFFB9E4C9),
                             fontSize = 15.sp,
                             modifier = Modifier
@@ -283,7 +283,7 @@ private fun ScanCard(
                     fontWeight = FontWeight.Bold
                 )
                 TextButton(onClick = onDelete) {
-                    Text("🗑 حذف", color = Color(0xFFFF8A80))
+                    Text("🗑 Delete", color = Color(0xFFFF8A80))
                 }
             }
         }

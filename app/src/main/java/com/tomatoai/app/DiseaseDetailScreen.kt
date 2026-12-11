@@ -23,7 +23,7 @@ fun DiseaseDetailScreen(classId: Int, onBack: () -> Unit) {
     val green = Color(0xFF174D35)
 
     CompositionLocalProvider(
-        LocalLayoutDirection provides LayoutDirection.Rtl
+        LocalLayoutDirection provides LayoutDirection.Ltr
     ) {
         Column(
             modifier = Modifier
@@ -38,18 +38,11 @@ fun DiseaseDetailScreen(classId: Int, onBack: () -> Unit) {
                     .padding(18.dp)
             ) {
                 Text(
-                    text = "🍅 ${info?.nameAr ?: "غير معروف"}",
+                    text = "🍅 ${info?.nameEn ?: "Unknown"}",
                     color = Color.White,
                     fontSize = 22.sp,
                     fontWeight = FontWeight.Bold
                 )
-                if (info != null) {
-                    Text(
-                        text = info.nameEn,
-                        color = Color(0xFFB9E4C9),
-                        fontSize = 14.sp
-                    )
-                }
             }
 
             Column(
@@ -60,31 +53,31 @@ fun DiseaseDetailScreen(classId: Int, onBack: () -> Unit) {
                 verticalArrangement = Arrangement.spacedBy(12.dp)
             ) {
                 if (info == null) {
-                    Text("لا توجد معلومات لهذه الحالة.")
+                    Text("No information is available for this condition.")
                 } else {
-                    InfoCard("📝 نبذة") {
+                    InfoCard("📝 Overview") {
                         Text(info.summary, fontSize = 16.sp)
                     }
 
-                    InfoCard("🔍 الأعراض") {
+                    InfoCard("🔍 Symptoms") {
                         info.symptoms.forEach {
                             Text("• $it", fontSize = 16.sp)
                         }
                     }
 
-                    InfoCard("⚠️ الأسباب") {
+                    InfoCard("⚠️ Causes") {
                         Text(info.causes, fontSize = 16.sp)
                     }
 
-                    InfoCard("🛠️ الإرشادات والعلاج") {
+                    InfoCard("🛠️ Advice and treatment") {
                         info.treatment.forEach {
                             Text("• $it", fontSize = 16.sp)
                         }
                     }
 
                     Text(
-                        text = "هذه إرشادات عامة للتوعية ولا تغني عن استشارة مهندس زراعي، " +
-                                "خاصة عند اختيار المبيدات.",
+                        text = "This is general information for awareness only and does not replace " +
+                                "the advice of an agricultural engineer, especially when choosing pesticides.",
                         fontSize = 12.sp,
                         color = Color.Gray
                     )
@@ -98,7 +91,7 @@ fun DiseaseDetailScreen(classId: Int, onBack: () -> Unit) {
                     .padding(12.dp),
                 colors = ButtonDefaults.buttonColors(containerColor = green)
             ) {
-                Text("رجوع", fontSize = 17.sp)
+                Text("Back", fontSize = 17.sp)
             }
         }
     }

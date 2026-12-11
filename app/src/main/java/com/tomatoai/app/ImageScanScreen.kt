@@ -37,34 +37,11 @@ import kotlinx.coroutines.withContext
 import kotlin.math.max
 import kotlin.math.min
 
-fun diseaseNameAr(classId: Int): String = when (classId) {
-    0 -> "الأنثراكنوز"
-    1 -> "عفن الطرف الزهري"
-    2 -> "تشقق الثمار"
-    3 -> "اللفحة المبكرة"
-    4 -> "ضرر دودة الثمار"
-    5 -> "ثمرة سليمة"
-    6 -> "اللفحة المتأخرة"
-    7 -> "العفن"
-    else -> "حالة غير معروفة"
-}
-
-fun adviceAr(classId: Int): String = when (classId) {
-    0 -> "اعزل الثمار المصابة."
-    1 -> "حافظ على انتظام الري وافحص الكالسيوم."
-    2 -> "تجنب التغير المفاجئ في الري."
-    3 -> "افحص النبات وأزل الأجزاء المصابة."
-    4 -> "افحص الثمرة بحثاً عن آثار الحشرات."
-    5 -> "لم يرصد النموذج علامات الفئات المرضية المدرب عليها."
-    6 -> "افحص النبات كاملاً واطلب تأكيداً زراعياً."
-    7 -> "اعزل الثمار المتعفنة."
-    else -> "أعد الفحص."
-}
-
 /** Small copy of the image with the detection boxes drawn on it (for history). */
 private fun makeThumbnail(
     source: Bitmap,
     detections: List<TomatoDetection>,
+    healthyId: Int,
     maxSide: Int = 360
 ): Bitmap {
     val scale = min(1f, maxSide.toFloat() / max(source.width, source.height))
@@ -86,7 +63,7 @@ private fun makeThumbnail(
     }
 
     detections.forEach { d ->
-        boxPaint.color = if (d.classId == 5) {
+        boxPaint.color = if (d.classId == healthyId) {
             android.graphics.Color.rgb(0, 200, 83)
         } else {
             android.graphics.Color.rgb(255, 23, 68)
@@ -195,20 +172,20 @@ fun ImageScanScreen(
             }
 
             if (result == null) {
-                error = "تعذر فتح الصورة"
+                error = "Could not open the image"
             } else {
                 bitmap = result.first
                 detections = result.second
             }
         } catch (e: Exception) {
-            error = "خطأ أثناء التحليل: ${e.message}"
+            error = "Analysis error: ${e.message}"
         }
 
         loading = false
     }
 
-    val healthyCount = detections.count { it.classId == 5 }
-    val sickCount = detections.count { it.classId != 5 }
+    val healthyCount = detections.count { it.classId == HEALTHY_CLASS_ID }
+    val sickCount = detections.count { it.classId != HEALTHY_CLASS_ID }
     val totalCount = detections.size
 
     Column(
@@ -218,7 +195,7 @@ fun ImageScanScreen(
     ) {
 
         Text(
-            "🍅 طبيب الطماطم - فحص صورة",
+            "🍅 Tomato Doctor - Image Scan",
             color = Color.White,
             fontSize = 18.sp,
             fontWeight = FontWeight.Bold,
@@ -267,7 +244,7 @@ fun ImageScanScreen(
                         val bottom = offsetY + detection.box.bottom * scale
 
                         drawRect(
-                            color = if (detection.classId == 5) {
+                            color = if (detection.classId == HEALTHY_CLASS_ID) {
                                 Color(0xFF00C853)
                             } else {
                                 Color(0xFFFF1744)
@@ -305,7 +282,7 @@ fun ImageScanScreen(
         if (!loading && error == null) {
 
             Text(
-                "📊 نتيجة الفحص",
+                "📊 Scan result",
                 color = Color.White,
                 fontSize = 18.sp,
                 fontWeight = FontWeight.Bold,
@@ -319,19 +296,19 @@ fun ImageScanScreen(
                 horizontalArrangement = Arrangement.SpaceEvenly
             ) {
                 Text(
-                    "🟢 سليمة\n$healthyCount",
+                    "🟢 Healthy\n$healthyCount",
                     color = Color(0xFF00C853),
                     fontSize = 17.sp,
                     fontWeight = FontWeight.Bold
                 )
                 Text(
-                    "🔴 مصابة\n$sickCount",
+                    "🔴 Diseased\n$sickCount",
                     color = Color(0xFFFF5252),
                     fontSize = 17.sp,
                     fontWeight = FontWeight.Bold
                 )
                 Text(
-                    "🍅 المجموع\n$totalCount",
+                    "🍅 Total\n$totalCount",
                     color = Color.White,
                     fontSize = 17.sp,
                     fontWeight = FontWeight.Bold
@@ -340,7 +317,7 @@ fun ImageScanScreen(
 
             if (totalCount == 0) {
                 Text(
-                    "لم يتم اكتشاف أي ثمرة طماطم في الصورة.",
+                    "No tomato fruit was detected in the image.",
                     color = Color.White,
                     modifier = Modifier.padding(12.dp)
                 )
@@ -363,10 +340,10 @@ fun ImageScanScreen(
                             val best = items.maxOf { it.confidence }
 
                             Text(
-                                "${diseaseNameAr(classId)} " +
+                                "${diseaseName(classId)} " +
                                         "(${items.size}) - " +
                                         "${(best * 100).toInt()}%  ⓘ",
-                                color = if (classId == 5)
+                                color = if (classId == HEALTHY_CLASS_ID)
                                     Color(0xFF00C853)
                                 else
                                     Color(0xFFFF5252),
@@ -377,7 +354,7 @@ fun ImageScanScreen(
                                 }
                             )
                             Text(
-                                "الإرشادات: ${adviceAr(classId)}",
+                                "Advice: ${diseaseAdvice(classId)}",
                                 color = Color.White,
                                 modifier = Modifier.padding(bottom = 8.dp)
                             )
@@ -400,7 +377,7 @@ fun ImageScanScreen(
                     ).format(now)
 
                     val thumbnail = bitmap?.let {
-                        makeThumbnail(it, detections)
+                        makeThumbnail(it, detections, HEALTHY_CLASS_ID)
                     }
 
                     historyStorage.saveScan(
@@ -420,7 +397,7 @@ fun ImageScanScreen(
 
                     Toast.makeText(
                         context,
-                        "تم حفظ الفحص بنجاح 🍅",
+                        "Scan saved successfully 🍅",
                         Toast.LENGTH_SHORT
                     ).show()
                 },
@@ -430,7 +407,7 @@ fun ImageScanScreen(
                     .padding(horizontal = 12.dp),
                 colors = ButtonDefaults.buttonColors(containerColor = green)
             ) {
-                Text(if (saved) "✅ تم الحفظ" else "💾 حفظ الفحص")
+                Text(if (saved) "✅ Saved" else "💾 Save scan")
             }
         }
 
@@ -441,7 +418,7 @@ fun ImageScanScreen(
                 .padding(12.dp),
             colors = ButtonDefaults.buttonColors(containerColor = green)
         ) {
-            Text("رجوع")
+            Text("Back")
         }
     }
 }
